@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="test"
+           xmlns:tel="test"
+           elementFormDefault="qualified">
+
+    <!-- ===== Reusable Types ===== -->
+
+    <!-- Create / Update Request Type -->
+    <xs:complexType name="CreateType">
+        <xs:sequence>
+            <xs:element name="ServiceId" type="xs:string" minOccurs="1"/>
+            <xs:element name="ServiceType" type="xs:string" minOccurs="1"/>
+            <xs:element name="CustomerId" type="xs:string" minOccurs="1"/>
+            <xs:element name="SubscriptionId" type="xs:string" minOccurs="1"/>
+            <xs:element name="ServiceDetails" type="tel:ServiceDetailsType" minOccurs="1"/>
+            <xs:element name="CustomerDetails" type="tel:CustomerDetailsType" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Generic Response Type -->
+    <xs:complexType name="ResponseType">
+        <xs:sequence>
+            <xs:element name="Status" type="xs:string"/>
+            <xs:element name="Message" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Service Details Type -->
+    <xs:complexType name="ServiceDetailsType">
+        <xs:sequence>
+            <xs:element name="PlanType" type="xs:string" minOccurs="1"/>
+            <xs:element name="DataLimit" type="xs:string" minOccurs="0"/>
+            <xs:element name="RoamingEnabled" type="xs:boolean" minOccurs="1"/>
+            <xs:element name="AdditionalServices" type="tel:AdditionalServicesType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Additional Services Type -->
+    <xs:complexType name="AdditionalServicesType">
+        <xs:sequence>
+            <xs:element name="Service" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Customer Details Type -->
+    <xs:complexType name="CustomerDetailsType">
+        <xs:sequence>
+            <xs:element name="Name" type="xs:string" minOccurs="1"/>
+            <xs:element name="Address" type="tel:AddressType" minOccurs="0"/>
+            <xs:element name="ContactNumber" type="xs:string" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Address Type -->
+    <xs:complexType name="AddressType">
+        <xs:sequence>
+            <xs:element name="Street" type="xs:string" minOccurs="0"/>
+            <xs:element name="City" type="xs:string" minOccurs="0"/>
+            <xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="Country" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ===== Global Elements ===== -->
+
+    <!-- Create -->
+    <xs:element name="Create" type="tel:CreateType"/>
+    <xs:element name="CreateResponse" type="tel:ResponseType"/>
+
+    <!-- Get -->
+    <xs:element name="Get">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ServiceId" type="xs:string" minOccurs="1"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetResponse" type="tel:CreateType"/>
+
+    <!-- Update -->
+    <xs:element name="Update" type="tel:CreateType"/>
+    <xs:element name="UpdateResponse" type="tel:ResponseType"/>
+
+    <!-- Delete -->
+    <xs:element name="Delete">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ServiceId" type="xs:string" minOccurs="1"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DeleteResponse" type="tel:ResponseType"/>
+
+    <!-- List -->
+    <xs:element name="List"/>
+    <xs:element name="ListResponse" type="tel:ListResponseType"/>
+
+    <!-- List Response Type -->
+    <xs:complexType name="ListResponseType">
+        <xs:sequence>
+            <xs:element name="ServiceOrder" type="tel:CreateType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
